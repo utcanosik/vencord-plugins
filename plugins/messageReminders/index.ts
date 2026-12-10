@@ -1,6 +1,6 @@
 /*
  * Vencord, a modification for Discord's desktop app
- * Copyright (c) 2026 vlad
+ * Copyright (c) 2026 UTCANOSIk
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -14,7 +14,7 @@
  *
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
-*/
+ */
 
 import definePlugin from "@utils/types";
 
@@ -22,7 +22,7 @@ import { contextMenus } from "./contextMenu";
 import { settings } from "./settings";
 import { startReminderService, stopReminderService } from "./store";
 
-const AUTHOR = { name: "vlad", id: 0n };
+const AUTHOR = { name: "UTCANOSIk", id: 0n };
 
 export default definePlugin({
     name: "MessageReminders",

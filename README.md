@@ -6,6 +6,7 @@
 [![Node.js >= 22](https://img.shields.io/badge/Node.js-%3E%3D22-green.svg)](https://nodejs.org/)
 [![pnpm](https://img.shields.io/badge/pnpm-%3E%3D8-orange.svg)](https://pnpm.io/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org/)
+[![Author](https://img.shields.io/badge/Author-UTCANOSIk-blue.svg)](https://github.com/UTCANOSIk)
 
 ## 📦 Plugins
 
@@ -124,7 +125,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 - [Vencord Documentation](https://docs.vencord.dev/)
 - [Discord Support Server](https://discord.gg/vencord)
 - [VoidIndustries](https://github.com/VoidIndustries)
+- [Author: UTCANOSIk](https://github.com/UTCANOSIk)
 
 ---
 
-**VoidIndustries** — Open-source Discord enhancements, built with privacy in mind.
+**VoidIndustries** — Open-source Discord enhancements by **UTCANOSIk**, built with privacy in mind.

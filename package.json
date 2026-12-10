@@ -3,8 +3,8 @@
     "version": "0.2.0",
     "private": true,
     "type": "module",
-    "description": "Curated, privacy-respecting Vencord plugins by VoidIndustries",
-    "author": "VoidIndustries",
+    "description": "Curated, privacy-respecting Vencord plugins by UTCANOSIk",
+    "author": "UTCANOSIk",
     "license": "GPL-3.0-or-later",
     "homepage": "https://github.com/VoidIndustries/vencord-plugins#readme",
     "repository": {
