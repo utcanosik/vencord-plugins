@@ -1,0 +1,7 @@
+{
+    "extends": "../vencord/tsconfig.json",
+    "include": [
+        "plugins/**/*",
+        "templates/**/*"
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "name": "vencord-plugins",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "Local Vencord userplugins: sources + sync/build helpers",
+    "scripts": {
+        "new": "node scripts/new-plugin.mjs",
+        "sync": "node scripts/sync.mjs",
+        "build": "node scripts/build.mjs",
+        "dev": "node scripts/dev.mjs",
+        "typecheck": "pnpm --dir ../vencord test:ts"
+    }
+}
