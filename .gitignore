@@ -1,8 +1,41 @@
+# Dependencies
 node_modules/
-dist/
-*.log
-.DS_Store
+.pnpm-store/
 
-# local overrides
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
 .env
 .env.local
+.env.*.local
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Vencord sync (generated symlinks)
+# src/userplugins/ is in Vencord repo, not here
+
+# Temporary files
+tmp/
+temp/
+*.tmp

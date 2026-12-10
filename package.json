@@ -1,14 +1,43 @@
 {
-    "name": "vencord-plugins",
-    "version": "0.1.0",
+    "name": "@voidindustries/vencord-plugins",
+    "version": "0.2.0",
     "private": true,
     "type": "module",
-    "description": "Local Vencord userplugins: sources + sync/build helpers",
+    "description": "Curated, privacy-respecting Vencord plugins by VoidIndustries",
+    "author": "VoidIndustries",
+    "license": "GPL-3.0-or-later",
+    "homepage": "https://github.com/VoidIndustries/vencord-plugins#readme",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/VoidIndustries/vencord-plugins.git"
+    },
+    "bugs": {
+        "url": "https://github.com/VoidIndustries/vencord-plugins/issues"
+    },
+    "keywords": [
+        "vencord",
+        "discord",
+        "plugins",
+        "modification",
+        "client-mod",
+        "vesktop",
+        "privacy",
+        "open-source"
+    ],
     "scripts": {
         "new": "node scripts/new-plugin.mjs",
         "sync": "node scripts/sync.mjs",
         "build": "node scripts/build.mjs",
         "dev": "node scripts/dev.mjs",
-        "typecheck": "pnpm --dir ../vencord test:ts"
-    }
+        "typecheck": "pnpm --dir ../vencord test:ts",
+        "lint": "oxlint plugins/",
+        "fmt": "oxfmt \"**/*.{css,html,json,yml,yaml}\"",
+        "fmt:check": "pnpm fmt --check",
+        "prepare": "pnpm build"
+    },
+    "engines": {
+        "node": ">=22",
+        "pnpm": ">=8"
+    },
+    "packageManager": "pnpm@12.15.0"
 }

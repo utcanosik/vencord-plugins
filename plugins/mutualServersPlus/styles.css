@@ -1,0 +1,77 @@
+.ms-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+}
+
+.ms-server-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.1s ease;
+    border-radius: 8px;
+}
+
+.ms-server-card:hover {
+    background-color: var(--background-modifier-hover);
+}
+
+.ms-server-card.ms-selected {
+    background-color: var(--background-modifier-selected);
+}
+
+.ms-guild-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.ms-guild-acronym {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--background-modifier-accent);
+    color: var(--text-normal);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.ms-guild-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+}
+
+.ms-guild-nick {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ms-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    padding: 24px;
+    text-align: center;
+}
+
+.ms-empty-icon {
+    opacity: 0.5;
+}
+
+.ms-empty-title {
+    margin-top: 16px;
+}
+
+.ms-empty-text {
+    margin-top: 8px;
+    max-width: 280px;
+}

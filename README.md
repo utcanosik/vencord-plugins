@@ -1,82 +1,130 @@
-# vencord-plugins
+# VoidIndustries Vencord Plugins
 
-Локальные пользовательские плагины для [Vencord](https://github.com/Vendicated/Vencord) (Vesktop).
-Исходники живут в этом репозитории, а в upstream-клон Vencord попадают через симлинки в `src/userplugins`.
+> Curated, privacy-respecting plugins for [Vencord](https://github.com/Vendicated/Vencord) — the Discord client modification for desktop and browser.
 
-## Структура
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0-or-later-blue.svg)](LICENSE)
+[![Node.js >= 22](https://img.shields.io/badge/Node.js-%3E%3D22-green.svg)](https://nodejs.org/)
+[![pnpm](https://img.shields.io/badge/pnpm-%3E%3D8-orange.svg)](https://pnpm.io/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org/)
 
+## 📦 Plugins
+
+| Plugin | Description | Category |
+|--------|-------------|----------|
+| [**MessageReminders**](./plugins/messageReminders) | Set local reminders for messages. Persistent, click-to-jump notifications. | Utility / Notifications |
+| [**MutualServers+**](./plugins/mutualServersPlus) | View mutual servers with any user in their profile. Native API, no scraping. | Profile / Servers |
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- **Node.js ≥ 22** and **pnpm ≥ 8**
+- Vencord checkout at `~/dev/vencord` (or set `VENCORD_DIR`)
+
+```bash
+# Clone Vencord (if not already)
+git clone https://github.com/Vendicated/Vencord.git ~/dev/vencord
+cd ~/dev/vencord && pnpm install
+
+# Clone this repo
+git clone https://github.com/VoidIndustries/vencord-plugins.git ~/dev/vencord-plugins
+cd ~/dev/vencord-plugins
+
+# Install workspace deps (if any)
+pnpm install
+
+# Link plugins into Vencord and build
+pnpm build
 ```
-~/dev/vencord            # upstream-клон Vencord (не коммитим свои плагины сюда)
-~/dev/vencord-plugins    # этот репозиторий
-├── plugins/             # ваши плагины, по папке на плагин
-│   └── <name>/index.ts
-├── templates/devTemplate # шаблон нового плагина
-└── scripts/             # new / sync / build / dev
-```
 
-## Требования
+### In Vesktop
 
-- Node.js >= 22 и pnpm (уже установлены: `nodejs-lts-krypton`, `pnpm`).
-- Клон Vencord в `~/dev/vencord` с установленными зависимостями (`pnpm install`).
-- Если Vencord лежит в другом месте, задайте `VENCORD_DIR=/путь/к/vencord`.
+1. Open **Settings → Vesktop → Developer → Open Developer Settings → Vencord Location → Change**
+2. Select `~/dev/vencord/dist`
+3. Restart Vesktop
+4. Enable plugins in **Vencord Settings → Plugins**
 
-## Быстрый старт
+### Revert to Built-in Vencord
+
+Settings → Vesktop → Developer → Vencord Location → **Reset** → Restart Vesktop.
+
+## 🛠 Development
 
 ```bash
 cd ~/dev/vencord-plugins
 
-# создать плагин из шаблона (kebab-case)
-pnpm new my-cool-plugin
+# Create a new plugin from template
+pnpm new my-awesome-plugin
 
-# отредактировать plugins/myCoolPlugin/index.ts
-# ...
+# Edit plugins/myAwesomePlugin/index.ts
 
-# слинковать плагины в Vencord и собрать dist
+# Sync symlinks only
+pnpm sync
+
+# Build once (sync + Vencord build)
 pnpm build
 
-# или режим наблюдения (пересборка при изменениях)
+# Watch mode (auto-rebuild on changes)
 pnpm dev
+
+# Type-check entire Vencord + plugins
+pnpm typecheck
 ```
 
-`pnpm build` делает:
+### Workspace Structure
 
-1. `scripts/sync.mjs` — создаёт/обновляет симлинки `~/dev/vencord/src/userplugins/<plugin>` → `plugins/<plugin>`.
-2. `pnpm build` в `~/dev/vencord` — собирает `~/dev/vencord/dist`.
-
-Затем в Vesktop: **Настройки → Vesktop → Developer → Open Developer Settings → Vencord Location → Change** и выбрать `~/dev/vencord/dist`. После перезапуска Vencord будет грузиться из вашей сборки.
-
-Сброс на встроенный Vencord: там же кнопка **Reset**.
-
-## Важно
-
-- Папки плагинов в `src/userplugins` — симлинки. Не редактируйте их через Vencord, правьте файлы в `plugins/`.
-- `sync.mjs` удаляет только свои устаревшие симлинки. Чужие файлы и папки в `src/userplugins` он не трогает.
-- Имя плагина в `definePlugin({ name })` должно совпадать с именем папки в PascalCase-варианте? Нет — достаточно уникального `name`; папка может быть camelCase.
-- Автор по умолчанию берётся из `$USER`; переопределяется через `VENCORD_AUTHOR`.
-- Не добавляйте функции, которые уже есть в Vencord: сначала проверьте встроенный каталог (183 плагина).
-- Плагины выполняются в renderer Discord и могут его уронить. Оборачивайте компоненты в `ErrorBoundary`, а рискованные колбэки — в `try/catch`.
-- Официальный гайд: `~/dev/vencord/.skills/authoring-plugins.md`, правила: `~/dev/vencord/CONTRIBUTING.md`.
-
-## Полезные команды
-
-```bash
-pnpm sync        # только синхронизировать симлинки
-pnpm build       # sync + сборка dist
-pnpm dev         # sync + watch-сборка
-pnpm typecheck   # tsc --noEmit по всему Vencord
+```
+vencord-plugins/
+├── plugins/                 # Your plugins (one folder each)
+│   ├── messageReminders/
+│   └── mutualServersPlus/
+├── templates/
+│   └── devTemplate/         # Plugin scaffold
+├── scripts/
+│   ├── new-plugin.mjs       # Create new plugin
+│   ├── sync.mjs             # Symlink plugins → Vencord userplugins
+│   ├── build.mjs            # Sync + Vencord build
+│   ├── dev.mjs              # Sync + Vencord watch
+│   └── run-vencord.mjs      # Run pnpm in Vencord dir
+├── LICENSE                  # GPL-3.0-or-later
+├── package.json             # Workspace config
+├── tsconfig.json            # Extends Vencord's tsconfig
+└── README.md                # This file
 ```
 
-Обновление upstream Vencord:
+## 🔐 Privacy & Security
 
-```bash
-cd ~/dev/vencord
-git pull
-pnpm install
-pnpm build
-```
+- **No telemetry** — No analytics, no tracking
+- **No external requests** — Plugins use only Vencord/Discord APIs
+- **Local-only storage** — Vencord DataStore (encrypted SQLite)
+- **No Discord ToS violations** — No self-bot behavior, no hidden API abuse
+- **Respects user privacy** — Cannot access hidden servers, DMs, or private data
 
-## Откат
+## 📜 License
 
-1. Vesktop → Developer Settings → Vencord Location → **Reset**.
-2. Перезапустить Vesktop.
-3. При необходимости вернуть `state.json` из бэкапа (см. путь в `/tmp/opencode/vesktop-backup-path`).
+All plugins licensed under **GPL-3.0-or-later** — see [LICENSE](LICENSE).
+
+This repository contains no proprietary code. Vencord itself is GPL-3.0-or-later.
+
+## 🤝 Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+### Quick Checklist
+
+- [ ] Read Vencord's [authoring guide](https://github.com/Vendicated/Vencord/blob/main/.skills/authoring-plugins.md)
+- [ ] Follow existing code style (run `pnpm lint` / `pnpm fmt`)
+- [ ] Wrap risky code in `try/catch` and `ErrorBoundary`
+- [ ] Test in Vesktop before submitting
+- [ ] Update plugin's `README.md` with changes
+
+## 🔗 Links
+
+- [Vencord Repository](https://github.com/Vendicated/Vencord)
+- [Vencord Documentation](https://docs.vencord.dev/)
+- [Discord Support Server](https://discord.gg/vencord)
+- [VoidIndustries](https://github.com/VoidIndustries)
+
+---
+
+**VoidIndustries** — Open-source Discord enhancements, built with privacy in mind.

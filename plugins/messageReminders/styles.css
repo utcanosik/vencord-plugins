@@ -1,0 +1,16 @@
+.vc-reminders-date-input {
+    background-color: var(--input-background-default);
+    color: var(--text-default);
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    outline: none;
+    border: 1px solid var(--input-background-default);
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 100%;
+}
+
+.vc-reminders-date-input:focus {
+    border-color: var(--brand-experiment, var(--text-link));
+}
